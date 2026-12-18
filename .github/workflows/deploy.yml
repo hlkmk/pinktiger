@@ -28,5 +28,5 @@ jobs:
           PROJECT_ID=$(jq -r .project_id "$RUNNER_TEMP/sa.json")
           echo "Firebase 프로젝트: $PROJECT_ID"
           npx -y firebase-tools@16 deploy --only hosting --project "$PROJECT_ID" --non-interactive --force
-          echo "::notice::배포 완료 → https://pinktiger.web.app"
+          echo "::notice::배포 완료 → https://pinkbox.web.app"
           rm -f "$RUNNER_TEMP/sa.json"
