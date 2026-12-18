@@ -1,0 +1,29 @@
+name: Firebase에 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: pinktiger.web.app 배포
+        env:
+          SA_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$SA_JSON" ]; then echo "::warning::FIREBASE_SERVICE_ACCOUNT 비밀값이 아직 없어서 배포를 건너뛰어요"; exit 0; fi
+          printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx -y firebase-tools@16 deploy --only hosting:pinktiger --project recipe-note-h1zud9 --non-interactive --force
+          rm -f "$RUNNER_TEMP/sa.json"
