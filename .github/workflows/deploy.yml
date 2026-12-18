@@ -25,5 +25,8 @@ jobs:
           if [ -z "$SA_JSON" ]; then echo "::warning::FIREBASE_SERVICE_ACCOUNT 비밀값이 아직 없어서 배포를 건너뛰어요"; exit 0; fi
           printf '%s' "$SA_JSON" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          npx -y firebase-tools@16 deploy --only hosting:pinktiger --project recipe-note-h1zud9 --non-interactive --force
+          PROJECT_ID=$(jq -r .project_id "$RUNNER_TEMP/sa.json")
+          echo "Firebase 프로젝트: $PROJECT_ID"
+          npx -y firebase-tools@16 deploy --only hosting --project "$PROJECT_ID" --non-interactive --force
+          echo "::notice::배포 완료 → https://$PROJECT_ID.web.app"
           rm -f "$RUNNER_TEMP/sa.json"

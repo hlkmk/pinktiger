@@ -1,6 +1,5 @@
 {
   "hosting": {
-    "site": "pinktiger",
     "public": "public",
     "ignore": [
       "firebase.json",
